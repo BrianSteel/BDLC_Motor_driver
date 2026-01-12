@@ -1,15 +1,13 @@
 # BLDC Motor Driver
 
-Sensorless BLDC motor controller built on an Arduino UNO — a DIY ESC using back-EMF (BEMF) zero-crossing detection for commutation.
+Sensorless BLDC motor driver using an Arduino Uno to control speed and direction of a brushless DC motor. Uses back-EMF sensing and the AVR's internal analog comparator to estimate rotor position and perform commutation, driving the motor through a three-phase MOSFET gate driver/inverter circuit.
 
 <img src="bldc_1.jpg" width="400"/>
 <img src="bldc_2.png" width="400"/>
 
 ## How it works
 
-The sketch runs six-step trapezoidal commutation across three half-bridge phases (pins 3–5 for low-side, pins 9–11 for high-side PWM). Instead of hall sensors, it uses the AVR's built-in analog comparator and ADC mux to detect BEMF zero-crossings on the floating phase, triggering commutation via interrupt.
-
-On startup the motor is open-loop forced to spin up, then hands off to the BEMF ISR once it has enough back-EMF to detect. Direction is set at boot via a switch on pin 12. Speed is adjusted at runtime with two buttons (A0 = up, A1 = down), PWM range 50–255.
+The Arduino drives the motor using six-step commutation — energising the three phases in a sequence to keep the motor spinning. Instead of hall sensors, it uses back-EMF on whichever phase is currently unpowered to figure out the rotor position, then triggers the next commutation step. Direction is set at boot via a switch on pin 12, and speed is adjusted at runtime with two buttons (A0 = up, A1 = down).
 
 ## Pins
 
